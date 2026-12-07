@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A Place Between — a welcoming space for stories, resources, and connection through life's transitions.">
+<title>A Place Between — Room to become</title>
+<!-- Include Supabase JS Client -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+ --cream:#fff9ed; --paper:#fffdf7; --ink:#3e3028; --muted:#78685d;
+ --orange:#dc713e; --deep-orange:#b94f2a; --gold:#efbd55; --pale-yellow:#fff0c8;
+ --peach:#f8dfcb; --sage:#87917a; --line:#eadbc9; --white:#fff;
+ --shadow:0 12px 35px rgba(89,55,28,.09); --radius:22px;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 Georgia,"Times New Roman",serif}
+a{color:inherit} button,input,textarea{font:inherit}
+button,.button{border:0;border-radius:999px;padding:12px 20px;background:var(--orange);color:white;cursor:pointer;text-decoration:none;display:inline-block;font:600 14px/1.2 Arial,sans-serif;transition:.2s}
+button:hover,.button:hover{background:var(--deep-orange);transform:translateY(-1px)}
+button.secondary,.button.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.secondary:hover,.button.secondary:hover{background:var(--pale-yellow)}
+.topbar{background:var(--pale-yellow);text-align:center;padding:8px 16px;font:12px Arial,sans-serif;letter-spacing:.04em;color:#76532d}
+header{position:sticky;top:0;z-index:10;background:rgba(255,249,237,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1160px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:21px;text-decoration:none;font-weight:bold;letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
+.brand-mark{width:34px;height:34px;border-radius:50% 50% 48% 12%;background:var(--gold);display:inline-block;transform:rotate(-12deg);position:relative}
+.brand-mark:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--orange);right:4px;top:5px}
+nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;font:13px Arial,sans-serif;color:var(--muted)}
+nav a:hover{color:var(--deep-orange)}
+.menu{display:none}
+main{overflow:hidden}
+.wrap{max-width:1160px;margin:auto;padding:0 24px}
+.hero{padding:84px 0 76px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}
+.eyebrow{font:700 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.17em;color:var(--deep-orange)}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(48px,7vw,82px);line-height:.99;letter-spacing:-.055em;font-weight:500;margin:18px 0 24px;max-width:700px}
+h1 em{color:var(--orange);font-weight:400}
+.lead{font-size:19px;color:var(--muted);max-width:560px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-art{min-height:390px;border-radius:48% 48% 24px 24px;background:linear-gradient(145deg,#f6c96f,#e98b53 70%,#d86e42);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.sun{position:absolute;width:180px;height:180px;background:#fff0bf;border-radius:50%;top:48px;right:48px}
+.hill{position:absolute;bottom:-55px;width:120%;height:210px;border-radius:50% 50% 0 0}
+.hill.one{left:-15%;background:#d77a4b;transform:rotate(-9deg)}
+.hill.two{left:15%;bottom:-100px;background:#a9a17a;transform:rotate(9deg)}
+.path{position:absolute;bottom:-30px;left:45%;width:120px;height:220px;border-radius:50%;border:24px solid #fff0c8;border-bottom:0;border-left-color:transparent;border-right-color:transparent;transform:rotate(10deg);opacity:.9}
+.art-note{position:absolute;left:28px;top:28px;background:rgba(255,253,247,.88);padding:13px 17px;border-radius:16px;font-style:italic;font-size:15px;max-width:165px;box-shadow:var(--shadow)}
+.section{padding:76px 0}
+.section.alt{background:#fff3dc}
+.section-head{max-width:660px;margin-bottom:34px}
+h2{font-size:clamp(34px,4.5vw,52px);line-height:1.08;letter-spacing:-.04em;font-weight:500;margin:12px 0}
+.section-head p{color:var(--muted);font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:27px;box-shadow:0 5px 20px rgba(89,55,28,.035)}
+.card .icon{width:43px;height:43px;border-radius:14px;background:var(--pale-yellow);display:grid;place-items:center;font-size:21px;margin-bottom:18px}
+.card h3{font-size:23px;font-weight:500;margin-bottom:9px}
+.card p{color:var(--muted);font-size:15px}
+.card a{color:var(--deep-orange);font:700 13px Arial,sans-serif;text-decoration:none}
+.quote-band{padding:70px 24px;text-align:center;background:#e9a35f;color:#482f24}
+.quote-band blockquote{font-size:clamp(26px,4vw,42px);line-height:1.25;max-width:850px;margin:0 auto 15px}
+.quote-band small{font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+label{display:block;font:700 12px Arial,sans-serif;margin:14px 0 6px;color:#665347}
+input,textarea,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);outline-color:var(--gold)}
+textarea{min-height:120px;resize:vertical}
+.hint{font:12px/1.5 Arial,sans-serif;color:var(--muted)}
+.post{padding:18px 0;border-bottom:1px solid var(--line)}
+.post:last-child{border:0}.post h3{font-size:20px;margin:0 0 5px}.post p{color:var(--muted);margin:0 0 8px}
+.tag{display:inline-block;background:var(--pale-yellow);border-radius:999px;padding:4px 10px;font:11px Arial,sans-serif;color:#76532d}
+.word-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.word{padding:22px;border-radius:18px;background:#fff1d2;font-size:19px;font-style:italic}
+.word:nth-child(2n){background:#f9e2d2}.word small{display:block;font:11px Arial,sans-serif;color:var(--muted);margin-top:12px;font-style:normal}
+.resource-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.resource{border:1px solid var(--line);background:var(--paper);padding:20px;border-radius:16px}
+.resource h3{font-size:19px;margin:0 0 5px}.resource p{color:var(--muted);font-size:14px;margin:0}
+footer{background:#49362d;color:#fff5e6;padding:48px 0 25px}
+footer a{color:#ffe0a1;text-decoration:none}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
+footer p,footer small{color:#e1cdbb}footer h3{font-size:22px;font-weight:500}
+.admin-link{font:12px Arial,sans-serif;color:#ffe0a1;opacity:.8}
+.admin{display:none;position:fixed;inset:0;background:rgba(35,25,20,.55);z-index:30;padding:20px;overflow:auto}
+.admin.open{display:block}.admin-box{max-width:720px;margin:5vh auto;background:var(--paper);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+.admin-head{display:flex;justify-content:space-between;align-items:center}
+.queue-item{padding:14px;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+.notice{padding:13px 15px;border-radius:12px;background:#fff1d2;color:#6a4b2c;font:13px/1.5 Arial,sans-serif;margin:16px 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#49362d;color:white;padding:12px 18px;border-radius:999px;display:none;z-index:50;font:13px Arial,sans-serif}
+@media(max-width:800px){.hero-grid,.two-col{grid-template-columns:1fr}.hero{padding:55px 0}.hero-art{min-height:300px}.cards{grid-template-columns:1fr 1fr}.word-grid{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.nav{align-items:flex-start}.nav nav{gap:10px;justify-content:flex-end}.nav nav a{font-size:11px}.brand{font-size:17px}.cards,.word-grid,.resource-list,.footer-grid{grid-template-columns:1fr}h1{font-size:54px}.section{padding:55px 0}}
+</style>
+</head>
+<body>
+<div class="topbar">A GENTLE SPACE FOR THE IN-BETWEEN — YOU BELONG HERE</div>
+<header><div class="nav">
+ <a class="brand" href="#home"><span class="brand-mark"></span>A Place Between</a>
+ <nav aria-label="Main navigation">
+  <a href="#about">Our Story</a><a href="#stories">Stories</a><a href="#words">Words for You</a><a href="#resources">Resources</a>
+ </nav>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+ <div><div class="eyebrow">For every version of becoming</div>
+  <h1>There is room<br>for you <em>in between.</em></h1>
+  <p class="lead" id="heroIntro">A Place Between is a welcoming space for people navigating life's transitions — across countries, cultures, languages, identities, and all the chapters that make us who we are.</p>
+  <div class="actions"><a class="button" href="#stories">Read shared stories</a><a class="button secondary" href="#words">Find a few words</a></div>
+ </div>
+ <div class="hero-art" aria-label="Abstract warm illustration of a sun setting over layered hills"><div class="sun"></div><div class="art-note">You don't have to have it all figured out.</div><div class="hill one"></div><div class="hill two"></div><div class="path"></div></div>
+</div></section>
+<section class="section alt" id="about"><div class="wrap two-col">
+ <div class="section-head"><div class="eyebrow">Our story</div><h2>Somewhere between where we've been and where we're going.</h2></div>
+ <div><p class="lead">Moving between places can mean carrying more than a suitcase. It can mean learning new rhythms, translating parts of yourself, and wondering where — or whether — you fit.</p><p>Whether you are a first-generation, 1.5-generation, or second-generation immigrant, or simply moving through a season of change, your experience has a place here. You can hold more than one home. You can change. You can belong in ways that don't fit into a single box.</p><p>This is a space to listen, share, discover, and remind one another that none of us has to navigate every transition alone.</p></div>
+</div></section>
+<section class="section" id="stories"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">Stories</div><h2>Every story makes the space a little bigger.</h2><p>Small moments, big changes, complicated feelings, unexpected discoveries. Read stories shared by people finding their way through the in-between.</p></div>
+ <div class="two-col">
+  <div class="panel"><h3>Read community stories</h3><div id="publicStories"><p class="hint">Loading stories...</p></div></div>
+  <form class="panel" id="storyForm"><h3>Share a piece of your story</h3><p class="hint">Share only what feels comfortable. You can use a nickname or submit anonymously.</p>
+   <label for="storyName">Name or nickname (optional)</label><input id="storyName" maxlength="40" placeholder="A name you'd like us to use">
+   <label for="storyTitle">Story title</label><input id="storyTitle" required maxlength="80" placeholder="A small piece of my story...">
+   <label for="storyText">Your story</label><textarea id="storyText" required maxlength="2500" placeholder="Start wherever feels right..."></textarea>
+   <label for="storyTopic">Topic</label><select id="storyTopic"><option>Identity & belonging</option><option>Moving & starting over</option><option>Family & generations</option><option>Language & culture</option><option>Life transitions</option><option>Something else</option></select>
+   <p class="hint">Please don't include addresses, phone numbers, school names, or other identifying details.</p>
+   <button type="submit">Submit for review</button><p class="hint" id="storyFeedback" aria-live="polite"></p>
+  </form>
+ </div>
+</div></section>
+<div class="quote-band"><blockquote>“You can belong to more than one place. You can become more than one thing.”</blockquote><small>A reminder from A Place Between</small></div>
+<section class="section" id="words"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">Words for you</div><h2>Take what you need. Leave a little for someone else.</h2><p>Sometimes a few kind words can make a difficult day feel a little less lonely.</p></div>
+ <div class="word-grid" id="wordGrid">
+  <div class="word">“You are allowed to grow beyond the version of you that others remember.”<small>— A community reminder</small></div>
+  <div class="word">“Not having one simple answer doesn't make your identity any less real.”<small>— A community reminder</small></div>
+  <div class="word">“You do not have to choose only one place to call home.”<small>— A community reminder</small></div>
+ </div>
+ <form class="panel" id="wordForm" style="margin-top:22px"><h3>Leave a few words for someone</h3><label for="wordText">Your message</label><textarea id="wordText" required maxlength="220" placeholder="A thought, encouragement, or reminder..."></textarea><label for="wordBy">Sign with (optional)</label><input id="wordBy" maxlength="35" placeholder="Anonymous"><button type="submit">Leave these words</button><p class="hint" id="wordFeedback" aria-live="polite"></p></form>
+</div></section>
+<section class="section alt" id="resources"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">A small library</div><h2>Resources for the road you're on.</h2><p>Books and starting points for exploring identity, migration, belonging, and change. This is a starter reading list, not a substitute for professional support.</p></div>
+ <div class="resource-list">
+  <article class="resource"><h3><em>The Namesake</em> — Jhumpa Lahiri</h3><p>A novel about family, identity, and the experience of growing up between cultures.</p></article>
+  <article class="resource"><h3><em>Americanah</em> — Chimamanda Ngozi Adichie</h3><p>A novel exploring migration, race, belonging, and the feeling of seeing home from a distance.</p></article>
+  <article class="resource"><h3><em>Crying in H Mart</em> — Michelle Zauner</h3><p>A memoir about family, food, memory, grief, and cultural connection.</p></article>
+  <article class="resource"><h3><em>Minor Feelings</em> — Cathy Park Hong</h3><p>Essays reflecting on Asian American identity, language, and belonging.</p></article>
+ </div>
+ <p class="hint" style="margin-top:16px">Book descriptions are brief introductions. Readers may want to check content notes and choose what feels right for them.</p>
+</div></section>
+<section class="section"><div class="wrap" style="text-align:center;max-width:760px"><div class="eyebrow">A place to begin</div><h2>You don't need the perfect words to belong here.</h2><p class="lead" style="margin:0 auto 24px">Come as you are. Read, reflect, share when you're ready, and take what you need with you.</p><a class="button" href="#stories">Explore the stories</a></div></section>
+</main>
+<footer><div class="wrap"><div class="footer-grid">
+ <div><h3>A Place Between</h3><p>A gentle space for life's transitions, identity, and belonging.</p></div>
+ <div><h3>Explore</h3><p><a href="#about">Our Story</a><br><a href="#stories">Stories</a><br><a href="#words">Words for You</a></p></div>
+ <div><h3>Discover</h3><p><a href="#resources">Resources</a><br><a href="#home">Back to top</a></p></div>
+ </div><hr style="border:0;border-top:1px solid #735d50;margin:28px 0 16px"><small>© <span id="year"></span> A Place Between. Made with care.</small><br><a class="admin-link" href="#" id="adminOpen">Site owner: open demo editor</a></div></footer>
+
+<div class="admin" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+ <div class="admin-box">
+  <div class="admin-head"><h2 id="adminTitle" style="font-size:30px">Site Owner Dashboard</h2><button class="secondary" id="adminClose" type="button">Close</button></div>
+  
+  <!-- Login Section -->
+  <div id="authSection" style="margin-top:16px;">
+   <div class="notice">Please sign in with your Supabase owner account to moderate submissions and edit site content.</div>
+   <label for="ownerEmail">Email</label><input type="email" id="ownerEmail" placeholder="your-email@example.com">
+   <label for="ownerPassword">Password</label><input type="password" id="ownerPassword" placeholder="••••••••">
+   <button id="ownerLoginBtn" type="button" style="margin-top:14px;">Sign In</button>
+   <p class="hint" id="authFeedback" style="margin-top:8px; color:var(--deep-orange);"></p>
+  </div>
+
+  <!-- Moderation Section (Hidden until logged in) -->
+  <div id="dashboardSection" style="display:none; margin-top:16px;">
+   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+     <span class="hint" id="loggedInUserEmail">Logged in as owner</span>
+     <button class="secondary" id="ownerLogoutBtn" type="button" style="padding:6px 12px; font-size:12px;">Sign Out</button>
+   </div>
+   
+   <h3>Edit homepage introduction</h3>
+   <label for="editIntro">Homepage text</label><textarea id="editIntro"></textarea>
+   <button id="saveIntro" type="button">Save homepage text</button>
+
+   <h3 style="margin-top:28px">Story submissions awaiting review</h3>
+   <div id="pendingStories"><p class="hint">No submissions waiting.</p></div>
+
+   <h3 style="margin-top:28px">Community words awaiting review</h3>
+   <div id="pendingWords"><p class="hint">No new words.</p></div>
+  </div>
+
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// REPLACE THESE WITH YOUR ACTUAL SUPABASE URL AND ANON KEY
+const SUPABASE_URL = 'https://nvpayebkfizxxqbzhfgw.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_cSq5Cm1TrXXxphZTdMDxvA_nNp1YPQh';
+
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const $=s=>document.querySelector(s);
+$('#year').textContent=new Date().getFullYear();
+function toast(msg){const t=$('#toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2400)}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+// --- LOAD PUBLIC CONTENT ---
+async function loadHomeIntro() {
+  const { data, error } = await supabaseClient
+    .from('site_content')
+    .select('content')
+    .eq('id', 'home_intro')
+    .single();
+  if (data && data.content) {
+    $('#heroIntro').textContent = data.content;
+  }
+}
+
+async function renderStories(){
+  const { data: approved, error } = await supabaseClient
+    .from('story_submissions')
+    .select('*')
+    .eq('status', 'approved')
+    .order('created_at', { ascending: false });
+
+  if (error || !approved || approved.length === 0) {
+    $('#publicStories').innerHTML = '<p class="hint">There are no published stories yet. Be the first to share a piece of yours.</p>';
+    return;
+  }
+
+  $('#publicStories').innerHTML = approved.map(x=>`
+    <article class="post">
+      <span class="tag">${esc(x.submission.topic)}</span>
+      <h3>${esc(x.submission.title)}</h3>
+      <p>${esc(x.submission.text)}</p>
+      <small class="hint">Shared by ${esc(x.submission.name || 'Anonymous')}</small>
+    </article>
+  `).join('');
+}
+
+async function renderWords(){
+  const { data: approved, error } = await supabaseClient
+    .from('word_submissions')
+    .select('*')
+    .eq('status', 'approved')
+    .order('created_at', { ascending: false });
+
+  const defaults = [
+    'You are allowed to grow beyond the version of you that others remember.',
+    'Not having one simple answer doesn’t make your identity any less real.',
+    'You do not have to choose only one place to call home.'
+  ];
+
+  const dbWords = error || !approved ? [] : approved;
+  const allTexts = [...defaults, ...dbWords.map(w => w.submission.text)];
+
+const allSignatures = [
+    ...defaults.map(() => 'A community reminder'),
+    ...dbWords.map(w => '— ' + (w.submission.by || 'Anonymous'))
+  ];
+
+  $('#wordGrid').innerHTML = allTexts.map((w, i)=>`
+    <div class="word">“${esc(w)}”<small>${esc(allSignatures[i])}</small></div>
+  `).join('');
+}
+
+// --- PUBLIC SUBMISSIONS ---
+$('#storyForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const { error } = await supabaseClient.from('story_submissions').insert([{
+    submission: {
+        name: $('#storyName').value.trim(),
+        title: $('#storyTitle').value.trim(),
+        text: $('#storyText').value.trim(),
+        topic: $('#storyTopic').value
+    },
+    status: 'pending'
+}]);
+    name: $('#storyName').value.trim(),
+    title: $('#storyTitle').value.trim(),
+    text: $('#storyText').value.trim(),
+    topic: $('#storyTopic').value,
+    status: 'pending'
+  }]);
+
+  if (error) {
+    $('#storyFeedback').textContent = 'Error submitting story. Please try again.';
+  } else {
+    e.target.reset();
+    $('#storyFeedback').textContent = 'Thank you for trusting this space with your words. Your story is awaiting review.';
+  }
+});
+
+$('#wordForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const { error } = await supabaseClient.from('word_submissions').insert([{
+    submission: {
+        text: $('#wordText').value.trim(),
+        by: $('#wordBy').value.trim() || 'Anonymous'
+    },
+    status: 'pending'
+}]);
+
+  if (error) {
+    $('#wordFeedback').textContent = 'Error submitting words. Please try again.';
+  } else {
+    e.target.reset();
+    $('#wordFeedback').textContent = 'Thank you. Your words are awaiting review.';
+  }
+});
+
+// --- OWNER AUTH & ADMIN DASHBOARD ---
+$('#adminOpen').addEventListener('click', async e => {
+  e.preventDefault();
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (session) {
+    showDashboard(session.user.email);
+  } else {
+    $('#authSection').style.display = 'block';
+    $('#dashboardSection').style.display = 'none';
+  }
+  $('#adminModal').classList.add('open');
+});
+
+$('#adminClose').addEventListener('click', () => $('#adminModal').classList.remove('open'));
+
+$('#ownerLoginBtn').addEventListener('click', async () => {
+  const email = $('#ownerEmail').value.trim();
+  const password = $('#ownerPassword').value.trim();
+  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+  
+  if (error) {
+    $('#authFeedback').textContent = error.message;
+  } else {
+    $('#authFeedback').textContent = '';
+    showDashboard(data.user.email);
+  }
+});
+
+$('#ownerLogoutBtn').addEventListener('click', async () => {
+  await supabaseClient.auth.signOut();
+  $('#authSection').style.display = 'block';
+  $('#dashboardSection').style.display = 'none';
+});
+
+function showDashboard(email) {
+  $('#authSection').style.display = 'none';
+  $('#dashboardSection').style.display = 'block';
+  $('#loggedInUserEmail').textContent = 'Logged in as: ' + email;
+  $('#editIntro').value = $('#heroIntro').textContent;
+  renderAdminQueues();
+}
+
+async function renderAdminQueues() {
+  // Pending Stories
+  const { data: pendingStories } = await supabaseClient
+    .from('story_submissions')
+    .select('*')
+    .eq('status', 'pending');
+
+  $('#pendingStories').innerHTML = pendingStories && pendingStories.length ? pendingStories.map(x=>`
+    <div class="queue-item">
+     <b>${esc(x.submission.title)}</b>
+     <p class="hint">${esc(x.submission.name || 'Anonymous')} · ${esc(x.submission.topic)}</p>
+     <p>${esc(x.submission.text)}</p>
+      <button type="button" onclick="updateStoryStatus('${x.id}', 'approved')">Approve</button>
+      <button type="button" class="secondary" onclick="updateStoryStatus('${x.id}', 'rejected')">Delete</button>
+    </div>
+  `).join('') : '<p class="hint">No submissions waiting.</p>';
+
+  // Pending Words
+  const { data: pendingWords } = await supabaseClient
+    .from('word_submissions')
+    .select('*')
+    .eq('status', 'pending');
+
+  $('#pendingWords').innerHTML = pendingWords && pendingWords.length ? pendingWords.map(x=>`
+    <div class="queue-item">
+      <p>“${esc(x.submission.text)}”</p>
+<p class="hint">${esc(x.submission.by || 'Anonymous')}</p>
+      <button type="button" onclick="updateWordStatus('${x.id}', 'approved')">Approve</button>
+      <button type="button" class="secondary" onclick="updateWordStatus('${x.id}', 'rejected')">Delete</button>
+    </div>
+  `).join('') : '<p class="hint">No new words.</p>';
+}
+
+window.updateStoryStatus = async function(id, newStatus) {
+  if (newStatus === 'approved') {
+    await supabaseClient.from('story_submissions').update({ status: 'approved' }).eq('id', id);
+  } else {
+    await supabaseClient.from('story_submissions').delete().eq('id', id);
+  }
+  renderAdminQueues();
+  renderStories();
+  toast('Story queue updated');
+}
+
+window.updateWordStatus = async function(id, newStatus) {
+  if (newStatus === 'approved') {
+    await supabaseClient.from('word_submissions').update({ status: 'approved' }).eq('id', id);
+  } else {
+    await supabaseClient.from('word_submissions').delete().eq('id', id);
+  }
+  renderAdminQueues();
+  renderWords();
+  toast('Words queue updated');
+}
+
+$('#saveIntro').addEventListener('click', async () => {
+  const newText = $('#editIntro').value.trim();
+  const { error } = await supabaseClient
+    .from('site_content')
+    .upsert({ id: 'home_intro', content: newText });
+
+  if (error) {
+    toast('Error saving homepage text');
+  } else {
+    $('#heroIntro').textContent = newText;
+    toast('Homepage text saved to database!');
+  }
+});
+
+// Initial Page Load
+loadHomeIntro();
+renderStories();
+renderWords();
+</script>
+</body></html>
+    
+  </body>
+  
+</html>
