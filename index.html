@@ -286,13 +286,7 @@ $('#storyForm').addEventListener('submit', async e => {
     },
     status: 'pending'
 }]);
-    name: $('#storyName').value.trim(),
-    title: $('#storyTitle').value.trim(),
-    text: $('#storyText').value.trim(),
-    topic: $('#storyTopic').value,
-    status: 'pending'
-  }]);
-
+    
   if (error) {
     $('#storyFeedback').textContent = 'Error submitting story. Please try again.';
   } else {
